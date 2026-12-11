@@ -6,13 +6,9 @@ import {
   EyeOff,
   Lock,
   ShieldCheck,
-  Sparkles,
   User,
 } from 'lucide-react';
-import {
-  isUsingDefaultCredentials,
-  validateCredentials,
-} from '../utils/storage';
+import { validateCredentials } from '../utils/storage';
 
 export default function LoginScreen({ onLogin }) {
   const [username, setUsername] = useState('');
@@ -37,12 +33,6 @@ export default function LoginScreen({ onLogin }) {
       setError('Invalid username or password. Please try again.');
       setShakeKey((k) => k + 1);
     }
-  };
-
-  const fillDefaults = () => {
-    setUsername('admin');
-    setPassword('admin123');
-    setError('');
   };
 
   return (
@@ -155,38 +145,6 @@ export default function LoginScreen({ onLogin }) {
               Unlock Workspace
             </button>
           </form>
-
-          {isUsingDefaultCredentials && (
-            <div className="mt-6 rounded-xl border border-white/10 bg-zinc-950/60 p-3.5 text-xs text-zinc-400">
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-1.5 text-zinc-200 font-medium">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-                  <span>Default credentials active</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={fillDefaults}
-                  className="text-[11px] font-medium text-indigo-400 hover:text-indigo-300 transition cursor-pointer shrink-0"
-                >
-                  Auto-fill
-                </button>
-              </div>
-              <p className="mt-1.5 leading-relaxed text-zinc-400">
-                Using fallback login{' '}
-                <code className="text-zinc-200 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
-                  admin
-                </code>{' '}
-                /{' '}
-                <code className="text-zinc-200 bg-white/5 border border-white/10 px-1.5 py-0.5 rounded">
-                  admin123
-                </code>
-                . Set{' '}
-                <code className="text-zinc-300">VITE_APP_USERNAME</code> &amp;{' '}
-                <code className="text-zinc-300">VITE_APP_PASSWORD</code> in
-                Vercel environment variables.
-              </p>
-            </div>
-          )}
         </div>
 
         <p className="text-center text-[11px] text-zinc-600 mt-4">
